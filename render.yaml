@@ -1,0 +1,17 @@
+# Render Blueprint for the Devops Journey static site.
+# In the Render dashboard: New > Blueprint, then connect this repo.
+services:
+  - type: web
+    name: devops-journey
+    runtime: static
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+    routes:
+      # Client routes such as /gcp have no file of their own.
+      # Serve index.html and let React Router handle the path.
+      - type: rewrite
+        source: /*
+        destination: /index.html
