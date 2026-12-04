@@ -7,6 +7,7 @@ export default function App() {
     <Routes>
       <Route path="/" element={<SyllabusPage key="aws" page={awsPage} />} />
       <Route path="/gcp" element={<SyllabusPage key="gcp" page={gcpPage} />} />
+      <Route path="/gcp/" element={<SyllabusPage key="gcp" page={gcpPage} />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
